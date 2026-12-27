@@ -413,7 +413,7 @@ def render_title_card(title: str, body: list[str], target: pathlib.Path, closing
     draw.ellipse((850, -420, 1830, 680), fill=(21, 66, 116))
     draw.ellipse((920, 430, 1810, 1280), fill=(24, 83, 132))
     draw.rectangle((0, 0, WIDTH, 48), fill=(7, 17, 32))
-    draw.text((28, 14), "Windows 11-style preview • Programming C Summative", font=ui, fill=(221, 232, 246))
+    draw.text((28, 14), "Windows 11-style preview • 5 Programming C Project", font=ui, fill=(221, 232, 246))
     draw.text((WIDTH - 255, 15), "1600 × 900 preview", font=small, fill=(159, 181, 207))
 
     draw.rounded_rectangle((110, 120, WIDTH - 110, 775), radius=28,
@@ -486,7 +486,7 @@ def make_video(slides: list[pathlib.Path], target: pathlib.Path, _work_dir: path
         "-crf", "19",
         "-pix_fmt", "yuv420p",
         "-movflags", "+faststart",
-        "-metadata", "title=Programming C Summative - CI evidence preview",
+        "-metadata", "title=5 Programming C Project - CI evidence preview",
         "-metadata", "comment=Silent generated preview; not a personal device recording",
         str(target),
     ])
@@ -504,7 +504,7 @@ def main() -> int:
     VIDEO_DIR.mkdir(parents=True, exist_ok=True)
     generated: list[pathlib.Path] = []
 
-    with tempfile.TemporaryDirectory(prefix="summative-evidence-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="c-project-evidence-") as temporary:
         temp = pathlib.Path(temporary)
         render_wokwi_reference(SCREENSHOTS / "project1_wokwi_wiring_reference.png")
         generated.append(SCREENSHOTS / "project1_wokwi_wiring_reference.png")
@@ -731,7 +731,7 @@ def main() -> int:
         # Use a curated subset as a silent narrated-by-text preview (not a student's presentation).
         intro_path = SCREENSHOTS / "00_preview_title_card.png"
         render_title_card(
-            "Programming C Summative",
+            "5 Programming C Project",
             [
                 "Project 1  •  Smart Occupancy Monitoring",
                 "Project 2  •  Linux System Health Manager",
