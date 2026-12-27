@@ -2,15 +2,21 @@
 
 ## Verification status for this destination repository
 
-This repository was migrated from the previous summative repository on 27 December 2026. The migrated source tree and its documentation are present in this destination. Previous successful CI results belong to the source repository and are historical evidence only; they are **not** represented as a successful workflow run for this destination.
+The five-project source tree was migrated into `BYUSAA/5_Programming_C_Project` on 27 December 2026. Historical test results from the previous repository are not counted as a successful run for this destination.
 
-The first successful GitHub Actions run triggered in `BYUSAA/5_Programming_C_Project` must be recorded here after it completes. Until then, destination-repository CI status is **pending verification**.
+Last successful automated verification: **Pending destination CI**.
 
-## Test coverage to be run
+## Final automated verification
+
+**Verification snapshot:** Pending the first successful GitHub Actions run in `BYUSAA/5_Programming_C_Project`.
+
+**Destination CI status:** PENDING — this record will be changed to PASS only after Linux/C tests, sanitizer checks, Arduino compilation, Windows PowerShell validation and evidence/report publication complete successfully in this repository.
+
+## Test coverage
 
 ### C applications — Projects 3–5
 
-The Makefiles and shared root Makefile build the C applications with strict C11 compiler settings. The test suites and sanitizer job are intended to cover:
+The root Makefile builds the C applications with strict C11 compiler settings. The unit/integration suites and sanitizer job are intended to cover:
 
 - Structures, dynamic arrays, pointer ownership and cleanup.
 - CRUD operations, duplicate/invalid input handling and boundary conditions.
@@ -40,7 +46,6 @@ The `evidence/demo video/automated_demo_preview.mp4` is a short silent preview. 
 - Run the live Wokwi project and capture genuine screenshots of the circuit, LCD, buttons, LEDs, boundary cases and Serial Monitor.
 - Run Projects 2–5 from the student's own Windows Surface/Ubuntu WSL environment and capture personal terminal screenshots.
 - Perform or record the required individual 10–15-minute presentation, covering all five projects.
-- After the destination workflow completes, record its actual run URL, source commit and evidence commit here.
-- Update this file and `docs/evidence_index.md` only when the relevant checks have genuinely been completed.
+- Update this file and `docs/evidence_index.md` only when the relevant manual checks have genuinely been completed.
 
-A passing CI run verifies the tests executed on clean GitHub runners. It does not prove that the student's desktop or live Wokwi session was operated and cannot guarantee a particular grade.
+A passing CI run verifies only the tests executed on clean GitHub runners. It does not prove that the student's desktop or live Wokwi session was operated and cannot guarantee a particular grade.
