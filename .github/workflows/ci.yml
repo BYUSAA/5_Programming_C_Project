@@ -82,7 +82,7 @@ jobs:
 
   generate-and-publish-evidence:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [linux-build-and-test, arduino-build]
+    needs: [linux-build-and-test, arduino-build, windows-surface-script-validation]
     runs-on: ubuntu-latest
     permissions:
       contents: write
