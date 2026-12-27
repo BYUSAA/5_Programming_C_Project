@@ -127,9 +127,6 @@ for section in doc.sections:
 doc.core_properties.title = "5 Programming C Project - Summative Report"
 doc.core_properties.subject = "Five-project programming summative with emphasis on C11 systems programming"
 doc.core_properties.author = "Byusa M Martin De Poles"
-doc.core_properties.title = "5 Programming C Project - Summative Report"
-doc.core_properties.subject = "Five-project programming summative with emphasis on C11 systems programming"
-doc.core_properties.author = "Byusa M Martin De Poles"
 doc.core_properties.comments = (
     f"Latest successful GitHub Actions run {RUN_ID}; source {SOURCE_SHA}; "
     f"evidence commit {EVIDENCE_SHA}. Manual Wokwi and presentation evidence "
@@ -163,13 +160,13 @@ snapshot = (
     f"(https://github.com/BYUSAA/5_Programming_C_Project/commit/{EVIDENCE_SHA})."
 )
 results = re.sub(
-    r"\\*\\*Destination CI status:\\*\\* PENDING[^\\n]*",
+    r"\*\*Destination CI status:\*\* PENDING[^\n]*",
     "**Destination CI status:** PASS - all required destination workflow jobs and report/evidence publication completed successfully.",
     results,
     count=1,
 )
 if "**Verification snapshot:**" in results:
-    results = re.sub(r"\\*\\*Verification snapshot:\\*\\*[^\\n]*", snapshot, results, count=1)
+    results = re.sub(r"\*\*Verification snapshot:\*\*[^\n]*", snapshot, results, count=1)
 else:
     marker = "## Final automated verification\n\n"
     if marker not in results:
