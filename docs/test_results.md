@@ -4,13 +4,13 @@
 
 The five-project source tree was migrated into `BYUSAA/5_Programming_C_Project` on 27 December 2026. Historical test results from the previous repository are not counted as a successful run for this destination.
 
-Last successful automated verification: **Pending destination CI**.
+Last successful automated verification: **27 December 2026**.
 
 ## Final automated verification
 
-**Verification snapshot:** Pending the first successful GitHub Actions run in `BYUSAA/5_Programming_C_Project`.
+**Verification snapshot:** GitHub Actions run [#52168686062](https://github.com/BYUSAA/5_Programming_C_Project/actions/runs/52168686062); source commit [0e379998e442fb7ef717f5a559fabe6f827352a4](https://github.com/BYUSAA/5_Programming_C_Project/commit/0e379998e442fb7ef717f5a559fabe6f827352a4); evidence commit [9441936d34611d23b013796d064982be202f59b6](https://github.com/BYUSAA/5_Programming_C_Project/commit/9441936d34611d23b013796d064982be202f59b6).
 
-**Destination CI status:** PENDING — this record will be changed to PASS only after Linux/C tests, sanitizer checks, Arduino compilation, Windows PowerShell validation and evidence/report publication complete successfully in this repository.
+**Destination CI status:** PASS - all required destination workflow jobs and report/evidence publication completed successfully.
 
 ## Test coverage
 
