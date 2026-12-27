@@ -8,7 +8,7 @@ Last successful automated verification: **27 December 2026**.
 
 ## Final automated verification
 
-**Verification snapshot:** GitHub Actions run [#52168969947](https://github.com/BYUSAA/5_Programming_C_Project/actions/runs/52168969947); source commit [88d950963290f6f155717d1ba95e33082cb134f5](https://github.com/BYUSAA/5_Programming_C_Project/commit/88d950963290f6f155717d1ba95e33082cb134f5); evidence commit [d22dfbbb9f8b0e537ddc8ea56243e5625504c29e](https://github.com/BYUSAA/5_Programming_C_Project/commit/d22dfbbb9f8b0e537ddc8ea56243e5625504c29e).
+**Verification snapshot:** GitHub Actions run [#52169019607](https://github.com/BYUSAA/5_Programming_C_Project/actions/runs/52169019607); source commit [b8093a17eaf88c47f176da3fac17b0ac8b946088](https://github.com/BYUSAA/5_Programming_C_Project/commit/b8093a17eaf88c47f176da3fac17b0ac8b946088); evidence commit [f7e8c789e64a3e975cd5f6ff74b88f5f829967b2](https://github.com/BYUSAA/5_Programming_C_Project/commit/f7e8c789e64a3e975cd5f6ff74b88f5f829967b2).
 
 **Destination CI status:** PASS - all required destination workflow jobs and report/evidence publication completed successfully.
 
