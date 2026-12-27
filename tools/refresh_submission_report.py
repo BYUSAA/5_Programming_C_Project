@@ -143,7 +143,9 @@ if remaining_manual_breaks:
         f"Report still contains {remaining_manual_breaks} manual page break(s)"
     )
 
-results = RESULTS_PATH.read_text(encoding="utf-8")\nresults = results.replace("5_Programming_C_Summative-", "5_Programming_C_Project")\nresults = results.replace("Programming_C_Summative_Report", "5_Programming_C_Project_Report")
+results = RESULTS_PATH.read_text(encoding="utf-8")
+results = results.replace("5_Programming_C_Summative-", "5_Programming_C_Project")
+results = results.replace("Programming_C_Summative_Report", "5_Programming_C_Project_Report")
 verification_date = datetime.now(timezone.utc).strftime("%d %B %Y")
 results = re.sub(r"Last successful automated verification: \*\*[^\n]+\*\*\.", f"Last successful automated verification: **{verification_date}**.", results, count=1)
 results = re.sub(r"(GitHub Actions run #)\d+", rf"\g<1>{RUN_ID}", results)
