@@ -1,0 +1,152 @@
+name: Build and test
+
+# Serialize main-branch evidence publishing so parallel runs cannot conflict on binary PNG/MP4 outputs.
+concurrency:
+  group: programming-c-summative-${{ github.ref }}
+  cancel-in-progress: false
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'evidence/**'
+      - 'docs/**'
+      - '*.md'
+      - '**/*.md'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential make bash coreutils procps util-linux
+      - name: Build and run all locally verifiable tests
+        run: make check
+      - name: Run AddressSanitizer and UndefinedBehaviorSanitizer checks
+        run: make sanitize-test
+
+  arduino-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "1.x"
+      - name: Install Arduino Uno platform and LCD library
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install LiquidCrystal
+      - name: Compile occupancy monitor for Arduino Uno
+        run: |
+          mkdir -p "$RUNNER_TEMP/occupancy_monitor"
+          cp Project_1_Arduino_Occupancy/wokwi/sketch.ino \
+            "$RUNNER_TEMP/occupancy_monitor/occupancy_monitor.ino"
+          arduino-cli compile --fqbn arduino:avr:uno "$RUNNER_TEMP/occupancy_monitor"
+
+  windows-surface-script-validation:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Validate PowerShell launcher syntax
+        shell: pwsh
+        run: |
+          $files = @(
+            "tools/windows/Run-Assessment.ps1",
+            "tools/windows/Prepare-Surface-Evidence.ps1"
+          )
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Join-Path $PWD $file), [ref]$tokens, [ref]$errors
+            ) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | Format-List | Out-String | Write-Error
+            }
+            Write-Host "PowerShell syntax passed: $file"
+          }
+
+  generate-and-publish-evidence:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [linux-build-and-test, arduino-build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out current main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Confirm checked-out main contains the tested source commit
+        env:
+          TESTED_SHA: ${{ github.sha }}
+        run: |
+          git merge-base --is-ancestor "$TESTED_SHA" HEAD
+          printf "Tested source: %s\\nEvidence base: %s\\n" "$TESTED_SHA" "$(git rev-parse HEAD)"
+      - name: Install evidence rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential make ffmpeg python3-pil python3-docx libreoffice-writer fonts-dejavu-core fonts-crosextra-carlito bash coreutils procps util-linux
+      - name: Build applications for evidence capture
+        run: make all
+      - name: Capture reproducible program-output evidence and demo preview
+        run: python3 tools/generate_evidence.py
+      - name: Publish generated evidence to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/
+          if git diff --cached --quiet; then
+            echo "Evidence outputs are unchanged; no commit is necessary."
+            exit 0
+          fi
+          git commit -m "docs(evidence): add CI captures and demo preview"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+
+      - name: Refresh submission report and PDF
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set -Eeuo pipefail
+          export EVIDENCE_COMMIT="$(git rev-parse HEAD)"
+          python3 tools/refresh_submission_report.py
+          rm -f docs/final_submission/Programming_C_Summative_Report.pdf
+          libreoffice --headless \
+            -env:UserInstallation="file:///tmp/lo-profile-${GITHUB_RUN_ID}" \
+            --convert-to pdf \
+            --outdir docs/final_submission \
+            docs/final_submission/Programming_C_Summative_Report.docx
+          test -s docs/final_submission/Programming_C_Summative_Report.docx
+          test -s docs/final_submission/Programming_C_Summative_Report.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/test_results.md docs/final_submission/Programming_C_Summative_Report.docx docs/final_submission/Programming_C_Summative_Report.pdf
+          if git diff --cached --quiet; then
+            echo "Submission report already reflects this successful workflow run."
+            exit 0
+          fi
+          git commit -m "docs(report): refresh submission report from verified run"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
