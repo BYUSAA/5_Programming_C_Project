@@ -124,6 +124,18 @@ for section in doc.sections:
         run.font.size = Pt(6.5)
         run.font.color.rgb = RGBColor(91, 101, 115)
 
+legacy_repository_url = "https://github.com/BYUSAA/5_Programming_C_Summative-"
+destination_repository_url = "https://github.com/BYUSAA/5_Programming_C_Project"
+document_parts = [doc.part]
+for section in doc.sections:
+    document_parts.extend([section.header.part, section.footer.part])
+for part in document_parts:
+    for relationship in part.rels.values():
+        if relationship.is_external and legacy_repository_url in relationship.target_ref:
+            relationship._target = relationship.target_ref.replace(
+                legacy_repository_url, destination_repository_url
+            )
+
 doc.core_properties.title = "5 Programming C Project - Summative Report"
 doc.core_properties.subject = "Five-project programming summative with emphasis on C11 systems programming"
 doc.core_properties.author = "Byusa M Martin De Poles"
