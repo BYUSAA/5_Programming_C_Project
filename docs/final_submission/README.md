@@ -1,14 +1,23 @@
 # Final submission materials
 
-This directory contains the editable technical report and its PDF export. The report summarizes the five implementations, programming concepts, automated verification, evidence provenance and outstanding manual requirements. The DOCX/PDF are a dated verification snapshot; their run number and source/evidence commit references are recorded in the report and `docs/test_results.md`.
+This directory contains the editable report and its PDF export for **5 Programming C Projects — Summative**.
 
-Before uploading:
-1. Open the DOCX and verify your name/ID and course details.
-2. Confirm the report's verification date and latest CI run match the current repository.
-3. Add genuine Wokwi screenshots and your own Windows Surface/WSL captures to the repository.
-4. Complete the 10-15-minute individual live demonstration or narrated recording.
-5. Update the evidence index and report if those activities are completed.
-6. Export the final PDF from the updated DOCX and inspect every page.
-7. Upload the LMS file type requested by the assignment; retain the public GitHub repository as instructed.
+The report documents the five-project assessment with particular emphasis on the C11 implementations in Projects 3–5: data structures, pointer ownership, dynamic memory, algorithms, file I/O, callbacks, POSIX threads, automated tests and error handling. The Arduino and Linux projects are described using their actual implementation languages.
 
-Do not submit the automated silent preview as a substitute for the individual presentation.
+## Final report files
+
+- `5_Programming_C_Project_Report.docx` — editable report source.
+- `5_Programming_C_Project_Report.pdf` — PDF export of the report.
+
+## Before submission
+
+1. Verify the student's name, student ID and course details.
+2. Confirm that the repository link is `https://github.com/BYUSAA/5_Programming_C_Project`.
+3. Confirm the verification date, workflow run and commit identifiers match this destination repository.
+4. Add genuine Wokwi screenshots and personal Windows Surface/WSL captures after completing those activities.
+5. Complete the individual 10–15-minute live demonstration or narrated recording.
+6. Update the evidence index and report only when manual requirements have actually been completed.
+7. Export the final PDF from the reviewed DOCX and inspect every page.
+8. Submit the file type and destination required by the course.
+
+Do not submit the automated silent preview as a substitute for the individual presentation. Automated CI evidence must remain clearly distinguished from personal screenshots.
