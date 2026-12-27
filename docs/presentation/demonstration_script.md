@@ -7,7 +7,7 @@ Use your actual Windows 11 Surface screen. Keep Windows Terminal and the browser
 
 ## 0:00-1:00 - Introduction and repository
 
-"Hello. My name is Byusa M Martin De Poles, student ID 811201785. This is my Programming C Summative. It contains five independent projects. I have organized the source, tests, sample data, documentation and evidence separately so that each project can be built and demonstrated."
+"Hello. My name is Byusa M Martin De Poles, student ID 811201785. This is my 5 Programming C Project Summative. It contains five independent projects. I have organized the source, tests, sample data, documentation and evidence separately so that each project can be built and demonstrated."
 
 Show the GitHub root README and five project folders.
 
